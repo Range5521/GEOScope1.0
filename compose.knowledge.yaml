@@ -1,0 +1,39 @@
+name: geoscope-knowledge
+services:
+  milvus:
+    image: milvusdb/milvus:v2.6.11
+    command: ["milvus", "run", "standalone"]
+    restart: unless-stopped
+    environment:
+      DEPLOY_MODE: STANDALONE
+      ETCD_USE_EMBED: "true"
+      ETCD_DATA_DIR: /var/lib/milvus/etcd
+      ETCD_CONFIG_PATH: /milvus/configs/embedded.yaml
+      COMMON_STORAGETYPE: local
+    volumes:
+      - milvus-data:/var/lib/milvus
+      - ./backend/milvus-embedded.yaml:/milvus/configs/embedded.yaml:ro
+    ports:
+      - "127.0.0.1:19530:19530"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9091/healthz"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+  attu:
+    image: zilliz/attu:v3.0.0
+    restart: unless-stopped
+    depends_on:
+      milvus:
+        condition: service_healthy
+    environment:
+      MILVUS_ADDRESS: milvus:19530
+      MILVUS_NAME: GEO Milvus
+      MILVUS_DATABASE: default
+    ports:
+      - "127.0.0.1:8001:3000"
+    volumes:
+      - attu-data:/data
+volumes:
+  attu-data:
+  milvus-data:

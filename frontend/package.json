@@ -1,0 +1,19 @@
+{
+  "dependencies": {
+    "@lobehub/icons-static-svg": "^1.107.0",
+    "@vitejs/plugin-vue": "^6.1.1",
+    "echarts": "^6.1.0",
+    "element-plus": "^2.14.9",
+    "lucide-vue-next": "^1.0.0",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8",
+    "vue": "^3.5.47",
+    "vue-router": "^4.6.5",
+    "vue-tsc": "^3.4.1"
+  },
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc --noEmit && vite build"
+  }
+}

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250" fill="none">
+<defs>
+<radialGradient id="fog"><stop stop-color="#dceaff"/><stop offset="1" stop-color="#f6faff" stop-opacity="0"/></radialGradient>
+<linearGradient id="b" x2=".7" y2="1"><stop stop-color="#91caff"/><stop offset=".65" stop-color="#427dff"/><stop offset="1" stop-color="#2252e8"/></linearGradient>
+<linearGradient id="w" x2=".6" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="#d6e7ff"/></linearGradient>
+<linearGradient id="rim"><stop stop-color="#d8eeff"/><stop offset=".5" stop-color="#75adff"/><stop offset="1" stop-color="#265aed"/></linearGradient>
+<filter id="s" x="-50%" y="-50%" width="200%" height="210%"><feDropShadow dx="1" dy="10" stdDeviation="8" flood-color="#285eed" flood-opacity=".19"/></filter>
+<path id="star" d="M0-14Q1-1 13 0Q1 1 0 14Q-1 1-13 0Q-1-1 0-14" fill="url(#b)"/>
+</defs>
+<ellipse cx="200" cy="130" rx="198" ry="120" fill="url(#fog)"/>
+<g stroke="#c8dcff" stroke-dasharray="4 5"><ellipse cx="202" cy="143" rx="155" ry="58" transform="rotate(-13 202 143)"/><ellipse cx="198" cy="135" rx="122" ry="66" transform="rotate(21 198 135)"/></g>
+<g fill="#85afff"><circle cx="58" cy="184" r="4"/><circle cx="331" cy="146" r="3"/><circle cx="125" cy="49" r="3"/></g>
+<g filter="url(#s)" transform="translate(131 38) rotate(-10 60 80)">
+<rect y="5" width="125" height="153" rx="16" fill="url(#rim)"/>
+<rect width="125" height="153" rx="16" fill="url(#w)" stroke="#9dbfff"/>
+<path d="M20 26H70" stroke="url(#b)" stroke-width="9" stroke-linecap="round"/>
+<path d="M20 49H99M20 65H89M20 81H59M20 98H94M20 114H82" stroke="#adcaff" stroke-width="6" stroke-linecap="round"/>
+</g>
+<g filter="url(#s)" transform="rotate(-8 226 134)">
+<path d="M259 169L293 210" stroke="#204fd9" stroke-width="21" stroke-linecap="round"/>
+<path d="M262 170L295 209" stroke="url(#b)" stroke-width="16" stroke-linecap="round"/>
+<circle cx="226" cy="134" r="52" fill="#b6d9ff" fill-opacity=".84" stroke="#285fe7" stroke-width="11"/>
+<circle cx="226" cy="131" r="52" stroke="url(#b)" stroke-width="10"/>
+<circle cx="226" cy="131" r="45" stroke="white" stroke-width="2"/>
+<path d="M190 121Q198 98 220 96" stroke="white" stroke-width="5" stroke-linecap="round"/>
+<use href="#star" transform="translate(224 132) scale(1.8)"/><use href="#star" transform="translate(244 115) scale(.7)"/>
+</g>
+<use href="#star" x="96" y="102"/><use href="#star" x="292" y="53"/><use href="#star" transform="translate(312 70) scale(.52)"/>
+</svg>
