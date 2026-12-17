@@ -40,6 +40,18 @@ from .knowledge.workspace import router as workspace_router
 app.include_router(workspace_router)
 from .knowledge import retrieval,linked
 app.include_router(retrieval.router)
+from .content.router import router as content_router
+app.include_router(content_router)
+from .content.generation import router as generation_router
+app.include_router(generation_router)
+from .content.reviews import router as content_reviews
+app.include_router(content_reviews)
+from .content.variants import router as content_variants
+app.include_router(content_variants)
+from .content.zhihu import router as account_router
+app.include_router(account_router)
+from .content.publications import router as publication_router
+app.include_router(publication_router)
 app.add_middleware(TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1", "testserver"])
 
 
@@ -65,6 +77,8 @@ def fail(status, message):
 
 @app.exception_handler(RequestValidationError)
 async def invalid(request, exc):
+    if request.url.path.startswith("/api/content"):
+        return fail(422,"请检查项目、版本和稿件内容，标题最多 200 字，正文最多 10 万字")
     if request.url.path.startswith("/api/v1/knowledge"):
         return fail(422,"请检查知识库名称、品牌、资料格式和字段长度")
     if request.url.path.startswith("/api/v1/monitoring"):
@@ -142,6 +156,10 @@ if dist.is_dir():
     @app.get("/detection")
     @app.get("/keywords")
     @app.get("/diagnosis")
+    @app.get("/content")
+    @app.get("/accounts")
+    @app.get("/publications")
+    @app.get("/content/{path:path}")
     @app.get("/knowledge")
     @app.get("/knowledge/{path:path}")
     @app.get("/monitoring")

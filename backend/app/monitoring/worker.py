@@ -128,6 +128,7 @@ async def pulse():
 
 
 async def main():
+    from ..content.worker import loop as write_content
     from ..keywords import loop
     from ..diagnosis.worker import loop as diagnose
     from ..knowledge.pipeline import loop as ingest
@@ -144,6 +145,7 @@ async def main():
         mining=asyncio.create_task(extract())
         publish=asyncio.create_task(publication.loop())
         sync_index=asyncio.create_task(indexing.loop())
+        content=asyncio.create_task(write_content())
         try:
             while True:
                 if task.done():
@@ -164,7 +166,8 @@ async def main():
             mining.cancel()
             publish.cancel()
             sync_index.cancel()
-            await asyncio.gather(keywords, diagnosis, knowledge, mining, publish, sync_index, return_exceptions=True)
+            content.cancel()
+            await asyncio.gather(keywords, diagnosis, knowledge, mining, publish, sync_index, content, return_exceptions=True)
             guard.execute(text("SELECT RELEASE_LOCK(:k)"),{"k":key})
 
 

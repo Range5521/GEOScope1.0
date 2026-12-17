@@ -9,6 +9,9 @@
 
 - [05 品牌知识工程 · 已确认方案](knowledge/README.md) · [Agent 1006](knowledge/agent-1006.md)
 
+- [06 GEO 内容生成与发布 · 设计方案](content/README.md) · [第一阶段运行与验收](content/phase-1.md) · [第二阶段 Agent 1007](content/phase-2.md) · [第三阶段 Agent 1008](content/phase-3.md) · [第四阶段 Agent 1009](content/phase-4.md)
+  · [第五阶段 · 发布账号池](content/phase-5.md) · [第六阶段 · 发布任务与日历](content/phase-6.md)
+
 ## 01 AI 检测
 
 第一阶段已按追加需求接入真实模型。先阅读[运行说明和实际实现边界](run.md)，再参考下方设计目标、[页面和接口](contract.md)、[Agent 1001 判定规范](agent-1001.md)及[工程结构与扩展](architecture.md)。

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import SaveSource from './content/SaveSource.vue'
 import {ref,computed,onMounted} from 'vue'
 import {ElDialog} from 'element-plus'
 import {ScanLine, BookOpen, SlidersHorizontal, ChartNoAxesColumn, RotateCcw, Eye, EyeOff, ChevronDown, Globe2, LockKeyhole, ArrowRight, LoaderCircle, Check, Link2, MessageSquareText, Sparkles, Copy, X, WandSparkles, CircleHelp, ShieldCheck} from 'lucide-vue-next'
@@ -118,6 +119,7 @@ const verdicts=computed(()=>[['品牌提及',report.value?.mention,'提及'],['�
 <article><div v-for="(p,i) in answer.text.split('\n\n')" :id="'p'+(i+1)" :key="i">{{p}}</div></article>
 <details v-for="cited in [true,false]" :key="String(cited)"><summary>{{cited?'引用来源':'其他检索结果'}} ({{answer.sources.filter(s=>s.cited===cited).length}})</summary>
 <a v-for="s in answer.sources.filter(s=>s.cited===cited)" :key="s.id" :href="s.url" target="_blank" rel="noopener noreferrer"><Link2/>{{s.marker}} {{s.title}} · {{s.url}}</a></details>
+<SaveSource v-if="answer.sources.length" :sources="answer.sources"/>
 <h3><Sparkles/>Agent 1001 分析 <LoaderCircle v-if="busy" class="spin"/></h3>
 <template v-if="report"><div v-for="[title,items] in groups" :key="title"><template v-if="items?.length"><b>{{title}}</b><p v-for="item in items" :key="item">{{item}}</p></template></div>
 <template v-for="e in report.evidence" :key="e.paragraph||e.source_id"><a v-if="e.quote" :href="'#p'+e.paragraph">查看提及原文 · 第 {{e.paragraph}} 段</a><a v-else :href="answer.sources.find(s=>s.id===e.source_id)?.url" target="_blank" rel="noreferrer">官网引用 · {{e.source_id}}</a></template></template>

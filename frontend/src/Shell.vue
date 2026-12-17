@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import {computed,ref,nextTick,watch,onMounted,onUnmounted} from 'vue'
 import {useRoute} from 'vue-router'
+import {PenLine,UsersRound,CalendarDays} from 'lucide-vue-next'
 import {ScanLine,ChartNoAxesColumn,WandSparkles,Activity,BookOpen,PanelLeftClose,PanelLeftOpen,Menu,ChevronDown} from 'lucide-vue-next'
 const route=useRoute()
 const mini=ref(localStorage.getItem('geo.rail')==='mini'),mobile=ref(false),opened=ref(true)
@@ -13,7 +14,7 @@ const pending=ref(0)
 let generation=0
 function dest(id:string){
  const pid=route.params.id||route.query.project
- return ['diagnosis','keywords'].includes(id)&&pid?{path:'/'+id,query:{project:String(pid)}}:'/'+id
+ return ['diagnosis','keywords','content','accounts','publications'].includes(id)&&pid?{path:'/'+id,query:{project:String(pid)}}:'/'+id
 }
 function toggle(){mini.value=!mini.value;localStorage.setItem('geo.rail',mini.value?'mini':'full')}
 async function drawer(on:boolean){
@@ -41,6 +42,9 @@ onUnmounted(()=>{clearInterval(timer);window.removeEventListener('geo-review',ba
 <div class="branch"><RouterLink :to="space?'/knowledge/'+space+'/overview':'/knowledge'" title="品牌知识工程" aria-label="品牌知识工程" :class="{here:inside}" @click="mini=false;opened=true"><BookOpen/><span>品牌知识工程</span></RouterLink>
 <button v-if="inside&&space" aria-label="展开知识工程" :aria-expanded="opened" @click="opened=!opened"><ChevronDown :style="{transform:opened?'':'rotate(-90deg)'}"/></button></div>
 <div class="children" v-if="space&&inside&&opened"><RouterLink v-for="(label,id) in pages" :key="id" :class="{selected:route.params.page===id}" :to="'/knowledge/'+space+'/'+id">{{label}}<em v-if="id==='reviews'&&pending">{{pending}}</em></RouterLink></div>
+<RouterLink :to="dest('content')" title="内容创作" aria-label="内容创作" :class="{here:route.path==='/content'}"><PenLine/><span>内容创作</span></RouterLink>
+<RouterLink :to="dest('accounts')" title="发布账号池" aria-label="发布账号池" :class="{here:route.path==='/accounts'}"><UsersRound/><span>发布账号池</span></RouterLink>
+<RouterLink :to="dest('publications')" title="发布任务" aria-label="发布任务" :class="{here:route.path==='/publications'}"><CalendarDays/><span>发布任务</span></RouterLink>
 <button class="collapse" @click="mobile?drawer(false):toggle()" aria-label="切换侧栏"><PanelLeftOpen v-if="mini&&!mobile"/><PanelLeftClose v-else/><span>{{mobile?'关闭菜单':'折叠菜单'}}</span></button>
 </div>
 <div class="canvas" :inert="mobile"><RouterView v-slot="{Component}"><component :is="Component" :key="inside?route.fullPath:route.path.split('/')[1]"/></RouterView></div>

@@ -108,6 +108,9 @@ def edit(p:int,d:Project,s=S):
 @router.post("/projects/{p}/archive")
 def archive(p:int,s=S):
     require(not project(s,p,True)["active_run_id"],"执行中不能归档",409)
+    require(not s.one("""SELECT t.id FROM publish_task t JOIN content_article a ON a.id=t.article_id
+        WHERE a.project_id=:p AND t.status NOT IN ('cancelled','published','failed','expired')
+        LIMIT 1 FOR UPDATE""",p=p),"请先结束发布任务或核实未决回执",409)
     require(not s.one("SELECT id FROM diagnosis_run WHERE project_id=:p AND status IN ('queued','running','cancelling','paused','uncertain')",p=p),"请先结束诊断任务",409)
     s.execute("UPDATE monitor_project SET archived_at=UTC_TIMESTAMP() WHERE id=:p",p=p)
     return {"ok":True}
